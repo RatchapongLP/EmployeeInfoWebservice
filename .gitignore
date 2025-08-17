@@ -18,4 +18,6 @@ buildNumber.properties
 
 EmployeeInfo/.gitignore
 EmployeeInfo/.gitattributes
+EmployeeInfoClient/.gitignore
+EmployeeInfoClient/.gitattributes
 .idea
