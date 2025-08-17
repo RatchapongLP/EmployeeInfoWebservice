@@ -1,0 +1,37 @@
+        <!--
+         Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419.
+        -->
+<xs:schema xmlns:tns="http://service.satsumaimo.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://service.satsumaimo.com/">
+    <xs:element name="createRandomEmployees" type="tns:createRandomEmployees"/>
+    <xs:element name="createRandomEmployeesResponse" type="tns:createRandomEmployeesResponse"/>
+    <xs:element name="updateEmail" type="tns:updateEmail"/>
+    <xs:element name="updateEmailResponse" type="tns:updateEmailResponse"/>
+    <xs:complexType name="createRandomEmployees">
+        <xs:sequence>
+            <xs:element name="arg0" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="createRandomEmployeesResponse">
+        <xs:sequence>
+            <xs:element name="return" type="tns:employee" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="employee">
+        <xs:sequence>
+            <xs:element name="email" type="xs:string" minOccurs="0"/>
+            <xs:element name="firstName" type="xs:string" minOccurs="0"/>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="lastName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="updateEmail">
+        <xs:sequence>
+            <xs:element name="arg0" type="tns:employee" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="updateEmailResponse">
+        <xs:sequence>
+            <xs:element name="return" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>
