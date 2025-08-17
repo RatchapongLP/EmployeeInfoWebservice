@@ -1,6 +1,6 @@
 package com.satsumaimo;
 
-import com.satsumaimo.service.EmployeeInfoWS;
+import com.satsumaimo.webservice.EmployeeInfoWS;
 import jakarta.xml.ws.Endpoint;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

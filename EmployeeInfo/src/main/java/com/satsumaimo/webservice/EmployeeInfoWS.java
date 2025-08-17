@@ -1,4 +1,4 @@
-package com.satsumaimo.service;
+package com.satsumaimo.webservice;
 
 import com.satsumaimo.entity.Employee;
 import jakarta.jws.WebService;
@@ -15,5 +15,9 @@ public class EmployeeInfoWS {
             employeeList.add(new Employee("John" + i, "Doe" + i, "John" + i + "Doe" + i + "@outlook.com"));
         }
         return employeeList;
+    }
+    public String updateEmail(Employee employee) {
+        System.out.println("updateEmail: requested to update employee: " + employee);
+        return employee.getEmail();
     }
 }
