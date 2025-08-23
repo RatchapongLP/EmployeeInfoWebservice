@@ -9,10 +9,24 @@ public class Employee {
 
     private String email;
 
-    public Employee() {
-    }
+    // This is required, or else the jaxb cannot unmarshal the soap request body
+    // o.glassfish.jaxb.core.v2.ClassFactory    : No default constructor found on class com.satsumaimo.entity.Employee
+    // java.lang.NoSuchMethodError: com.satsumaimo.entity.Employee.<init>()
+    //        at org.glassfish.jaxb.core.v2.ClassFactory.tryGetDeclaredConstructor(ClassFactory.java:117) ~[jaxb-core-4.0.5.jar:4.0.5 - cb19596]
+    //        at org.glassfish.jaxb.core.v2.ClassFactory.create0(ClassFactory.java:78) ~[jaxb-core-4.0.5.jar:4.0.5 - cb19596]
+    //        at org.glassfish.jaxb.runtime.v2.runtime.ClassBeanInfoImpl.createInstance(ClassBeanInfoImpl.java:255) ~[jaxb-runtime-4.0.5.jar:4.0.5 - cb19596]
+    public Employee() {}
 
-    public Employee(String firstName, String lastName, String email) {
+    public Employee(int id, String firstName, String lastName, String email) {
+        if (id < 1 ||
+                firstName == null || firstName.isBlank() ||
+                lastName == null || lastName.isBlank() ||
+                email == null || email.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid argument for Employee constructor.");
+        }
+
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -49,7 +63,6 @@ public class Employee {
     public void setEmail(String email) {
         this.email = email;
     }
-
 
     public String toString() {
         return "Employee{" +

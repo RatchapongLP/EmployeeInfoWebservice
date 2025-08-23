@@ -10,31 +10,61 @@
             <xsd:import namespace="http://webservice.satsumaimo.com/" schemaLocation="EmployeeInfoWS.xsd"/>
         </xsd:schema>
     </types>
-    <message name="createRandomEmployees">
-        <part name="parameters" element="tns:createRandomEmployees"/>
+    <message name="getEmployee">
+        <part name="parameters" element="tns:getEmployee"/>
     </message>
-    <message name="createRandomEmployeesResponse">
-        <part name="parameters" element="tns:createRandomEmployeesResponse"/>
+    <message name="getEmployeeResponse">
+        <part name="parameters" element="tns:getEmployeeResponse"/>
     </message>
-    <message name="updateEmail">
-        <part name="parameters" element="tns:updateEmail"/>
+    <message name="addEmployee">
+        <part name="parameters" element="tns:addEmployee"/>
     </message>
-    <message name="updateEmailResponse">
-        <part name="parameters" element="tns:updateEmailResponse"/>
+    <message name="addEmployeeResponse">
+        <part name="parameters" element="tns:addEmployeeResponse"/>
+    </message>
+    <message name="updateEmployee">
+        <part name="parameters" element="tns:updateEmployee"/>
+    </message>
+    <message name="updateEmployeeResponse">
+        <part name="parameters" element="tns:updateEmployeeResponse"/>
+    </message>
+    <message name="deleteEmployee">
+        <part name="parameters" element="tns:deleteEmployee"/>
+    </message>
+    <message name="deleteEmployeeResponse">
+        <part name="parameters" element="tns:deleteEmployeeResponse"/>
+    </message>
+    <message name="getAllEmployees">
+        <part name="parameters" element="tns:getAllEmployees"/>
+    </message>
+    <message name="getAllEmployeesResponse">
+        <part name="parameters" element="tns:getAllEmployeesResponse"/>
     </message>
     <portType name="EmployeeInfoWS">
-        <operation name="createRandomEmployees">
-            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/createRandomEmployeesRequest" message="tns:createRandomEmployees"/>
-            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/createRandomEmployeesResponse" message="tns:createRandomEmployeesResponse"/>
+        <operation name="getEmployee">
+            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/getEmployeeRequest" message="tns:getEmployee"/>
+            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/getEmployeeResponse" message="tns:getEmployeeResponse"/>
         </operation>
-        <operation name="updateEmail">
-            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/updateEmailRequest" message="tns:updateEmail"/>
-            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/updateEmailResponse" message="tns:updateEmailResponse"/>
+        <operation name="addEmployee">
+            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/addEmployeeRequest" message="tns:addEmployee"/>
+            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/addEmployeeResponse" message="tns:addEmployeeResponse"/>
+        </operation>
+        <operation name="updateEmployee">
+            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/updateEmployeeRequest" message="tns:updateEmployee"/>
+            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/updateEmployeeResponse" message="tns:updateEmployeeResponse"/>
+        </operation>
+        <operation name="deleteEmployee">
+            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/deleteEmployeeRequest" message="tns:deleteEmployee"/>
+            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/deleteEmployeeResponse" message="tns:deleteEmployeeResponse"/>
+        </operation>
+        <operation name="getAllEmployees">
+            <input wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/getAllEmployeesRequest" message="tns:getAllEmployees"/>
+            <output wsam:Action="http://webservice.satsumaimo.com/EmployeeInfoWS/getAllEmployeesResponse" message="tns:getAllEmployeesResponse"/>
         </operation>
     </portType>
     <binding name="EmployeeInfoWSPortBinding" type="tns:EmployeeInfoWS">
         <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
-        <operation name="createRandomEmployees">
+        <operation name="getEmployee">
             <soap:operation soapAction=""/>
             <input>
                 <soap:body use="literal"/>
@@ -43,7 +73,34 @@
                 <soap:body use="literal"/>
             </output>
         </operation>
-        <operation name="updateEmail">
+        <operation name="addEmployee">
+            <soap:operation soapAction=""/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+        <operation name="updateEmployee">
+            <soap:operation soapAction=""/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+        <operation name="deleteEmployee">
+            <soap:operation soapAction=""/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+        <operation name="getAllEmployees">
             <soap:operation soapAction=""/>
             <input>
                 <soap:body use="literal"/>
