@@ -82,7 +82,8 @@
 				</executions>
 				<configuration>
 <!--				For locating WSDL from the file system-->
-					<wsdlDirectory>${project.basedir}/../wsdl/</wsdlDirectory>
+					<wsdlDirectory>../wsdl/</wsdlDirectory>
+<!--					<wsdlDirectory>${project.basedir}/../wsdl/</wsdlDirectory>-->
 <!--					This block is required if only certain WSDLs are used in the wsdlDirectory-->
 <!--					<wsdlFiles>-->
 <!--						<wsdlFile>file1.wsdl</wsdlFile>-->
